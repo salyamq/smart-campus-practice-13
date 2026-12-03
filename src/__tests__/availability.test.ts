@@ -112,6 +112,20 @@ describe('AC6: Maximum interval length is 120 minutes', () => {
     expect(result.reason).toContain('120 minutes');
   });
 
+  it('should explain how to fix a 121-minute request without changing bookings', () => {
+    const bookings: Booking[] = [
+      { id: 'b1', start: 600, end: 660, label: 'Existing Booking' },
+    ];
+    const originalSnapshot = bookings.map((booking) => ({ ...booking }));
+
+    const result = checkAvailability(660, 781, 540, bookings, false);
+
+    expect(result.available).toBe(false);
+    expect(result.code).toBe('TOO_LONG');
+    expect(result.reason).toBe('Requested duration is 121 minutes. Shorten the interval to 120 minutes or less.');
+    expect(bookings).toEqual(originalSnapshot);
+  });
+
   it('should return Available for exactly a 120-minute interval', () => {
     const bookings: Booking[] = [];
     // 09:00 (540) → 11:00 (660) = 120 minutes, current time 08:00 (480)

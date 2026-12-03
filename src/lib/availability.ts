@@ -43,7 +43,7 @@ export function validateInterval(
     return { ok: false, code: 'PAST', reason: `Start time must be after the current time (${minutesToTimeShort(currentTime)}).` };
   }
   if (end - start > 120) {
-    return { ok: false, code: 'TOO_LONG', reason: 'Interval cannot be longer than 120 minutes.' };
+    return { ok: false, code: 'TOO_LONG', reason: `Requested duration is ${end - start} minutes. Shorten the interval to 120 minutes or less.` };
   }
   return { ok: true };
 }
